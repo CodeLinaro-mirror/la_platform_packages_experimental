@@ -376,7 +376,7 @@ int main(int argc, char *argv[]) {
         return 2;
     }
 
-    long poll_usec = (long) (atof(argv[1]) * 1000000l);
+    long poll_usec = (long) (atof(argv[1]) * 1000000L);
     if (poll_usec <= 0) {
         fprintf(stderr, "illegal poll interval: %s\n", argv[1]);
         return 2;
@@ -398,7 +398,7 @@ int main(int argc, char *argv[]) {
         printf("T - %ld.%06ld\n", after.tv_sec, after.tv_usec);
 
         long elapsed_usec = (long) after.tv_usec - before.tv_usec;
-        elapsed_usec += 1000000l * (after.tv_sec - before.tv_sec);
+        elapsed_usec += 1000000L * (after.tv_sec - before.tv_sec);
         if (poll_usec > elapsed_usec) usleep(poll_usec - elapsed_usec);
     }
 
