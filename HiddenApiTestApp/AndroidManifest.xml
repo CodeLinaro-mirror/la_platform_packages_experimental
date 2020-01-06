@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.google.android.hiddenapi.testapp">
+
+  <application
+      android:allowBackup="true"
+      android:debuggable="true"
+      android:icon="@mipmap/ic_launcher"
+      android:label="@string/app_name"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:supportsRtl="true">
+    <activity android:name=".MainActivity"
+        android:process="hiddenapi.testappprocess" >
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+
+    <activity
+        android:name=".NoChecksActivity"
+        android:label="@string/disable_checks_activity_name"
+        android:process=":disablechecks" >
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+
+    <receiver
+      android:name=".ReflectReceiver"
+      android:exported="true" />
+
+    <service
+      android:name=".IsolatedService"
+      android:isolatedProcess="true" />
+
+  </application>
+
+  <!-- Note this doesn't work, as it is a signature permission: -->
+  <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+  <instrumentation
+    android:name=".MainInstrumentation"
+    android:targetPackage="com.google.android.hiddenapi.testapp" />
+
+</manifest>

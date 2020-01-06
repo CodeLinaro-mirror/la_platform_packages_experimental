@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+  <LinearLayout
+    android:id="@+id/layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <Button
+      android:id="@+id/strict_mode"
+      android:text="StrictMode"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/strict_mode_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:text=""/>
+
+    <GridLayout
+        android:id="@+id/grid_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="2"
+        android:rowCount="3"
+        android:orientation="horizontal" >
+      <Button
+          android:id="@+id/button1"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_gravity="fill"
+          android:layout_columnWeight="1"
+          android:text="mWindow"/>
+
+      <Button
+          android:id="@+id/button2"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_gravity="fill"
+          android:layout_columnWeight="1"
+          android:text="mCalled"/>
+
+      <Button
+          android:id="@+id/button3"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_gravity="fill"
+          android:layout_columnWeight="1"
+          android:text="mDoReportFullyDrawn"/>
+
+      <Button
+          android:id="@+id/button3"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_gravity="fill"
+          android:layout_columnWeight="1"
+          android:text="mContext"/>
+
+      <Button
+          android:id="@+id/disable_checks_reflection"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_gravity="fill"
+          android:layout_columnWeight="1"
+          android:text="Disable API checks (reflection)"/>
+
+      <Button
+          android:id="@+id/disable_checks_linking"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_gravity="fill"
+          android:layout_columnWeight="1"
+          android:text="Disable API checks (linking)"/>
+
+    </GridLayout>
+
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Click a button!"/>
+
+  </LinearLayout>
+</ScrollView>

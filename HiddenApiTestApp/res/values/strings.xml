@@ -1,0 +1,4 @@
+<resources>
+  <string name="app_name">TestApp</string>
+  <string name="disable_checks_activity_name">TestApp (disable API check)</string>
+</resources>
